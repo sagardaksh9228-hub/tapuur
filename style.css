@@ -1,0 +1,658 @@
+/* ─── TOKENS ─────────────────────────────────────────────── */
+:root {
+    --p0: #FFF8FA;
+    --p1: #FFF0F5;
+    --p2: #FFE0EC;
+    --p3: #FFB6CC;
+    --p4: #E8829A;
+    --rose: #C85C7E;
+    --deep: #8B3A5A;
+    --gold: #D4A853;
+    --gold-lt: #F5D896;
+    --text: #3D1A2A;
+    --mid: #8B4560;
+    --soft: #C9829E;
+    --card-bg: rgba(255, 255, 255, 0.68);
+    --radius: 24px;
+    --shadow: 0 12px 48px rgba(200, 92, 126, 0.10);
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    background: var(--p1);
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--text);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ─── FIXED CANVAS ──────────────────────────────────────────────────── */
+#hc {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ─── MUSIC FAB (Hidden - Auto-play on scroll) ──────────────────────– */
+#fab {
+    display: none;
+}
+
+/* ─── SECTIONS ───────────────────────────────────────────── */
+section {
+    position: relative;
+    z-index: 1;
+}
+
+/* ════════════════════════════════════════════════════════════
+       HERO
+    ════════════════════════════════════════════════════════════ */
+.hero {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: clamp(5rem, 12vw, 7rem) 1.5rem clamp(4rem, 10vw, 6rem);
+    background: transparent;
+    overflow: hidden;
+}
+
+/* petal accent rings */
+.hero::before,
+.hero::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(200, 92, 126, 0.12);
+    pointer-events: none;
+}
+
+.hero::before {
+    width: min(650px, 140vw);
+    height: min(650px, 140vw);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.hero::after {
+    width: min(900px, 190vw);
+    height: min(900px, 190vw);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.h-eyebrow {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.1rem, 3.5vw, 1.6rem);
+    color: var(--rose);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.8rem;
+    opacity: 0;
+    animation: rise 0.9s ease forwards 0.4s;
+}
+
+.h-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.6rem, 10vw, 6.2rem);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    opacity: 0;
+    animation: rise 0.9s ease forwards 0.7s;
+}
+
+.h-name {
+    display: block;
+    padding-bottom: 20px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(2rem, 8vw, 5rem);
+    font-weight: 700;
+    background: linear-gradient(100deg, var(--rose) 0%, var(--gold) 40%, var(--rose) 80%, var(--deep) 100%);
+    background-size: 240% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: 0;
+    animation: rise 0.9s ease forwards 1s, shimmer 4s linear infinite 2s;
+    margin-top: 0.25rem;
+}
+
+.h-line {
+    width: 100px;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, var(--p3), var(--rose), var(--p3), transparent);
+    margin: 1.6rem auto;
+    opacity: 0;
+    animation: fade 0.9s ease forwards 1.3s;
+}
+
+.h-sub {
+    font-style: italic;
+    font-size: clamp(1rem, 3vw, 1.35rem);
+    color: var(--mid);
+    max-width: 380px;
+    line-height: 1.7;
+    opacity: 0;
+    animation: rise 0.9s ease forwards 1.5s;
+}
+
+/* ════════════════════════════════════════════════════════════
+       SPECIAL SECTION - 2 COLUMN
+    ════════════════════════════════════════════════════════════ */
+.special {
+    min-height: 90svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(3rem, 8vw, 6rem) 1.5rem;
+    background: transparent;
+}
+
+.s-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    max-width: 1200px;
+    align-items: center;
+}
+
+.s-image {
+    order: -1;
+}
+
+.s-image-placeholder {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(200, 92, 126, 0.15);
+    display: block;
+}
+
+.s-content {
+    text-align: left;
+}
+
+.s-tag {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.1rem, 3vw, 1.4rem);
+    color: var(--rose);
+    display: block;
+    margin-bottom: 1.2rem;
+}
+
+.s-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.9rem, 6vw, 3.4rem);
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--text);
+    margin-bottom: 1.8rem;
+}
+
+.s-body {
+    font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+    font-weight: 300;
+    line-height: 1.95;
+    color: var(--mid);
+}
+
+.s-body em {
+    font-style: italic;
+    color: var(--rose);
+    font-weight: 400;
+}
+
+/* ════════════════════════════════════════════════════════════
+       TRAITS SECTION - 2 COLUMN
+    ════════════════════════════════════════════════════════════ */
+.traits {
+    padding: clamp(3rem, 8vw, 6rem) 1.5rem;
+    background: transparent;
+}
+
+.t-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    max-width: 1200px;
+    margin: 0 auto;
+    align-items: center;
+}
+
+.t-content {
+    text-align: left;
+}
+
+.t-tag {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.1rem, 3vw, 1.4rem);
+    color: var(--rose);
+    display: block;
+    margin-bottom: 1.2rem;
+}
+
+.t-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.9rem, 6vw, 3.4rem);
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--text);
+    margin-bottom: 2rem;
+}
+
+.t-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.8rem;
+}
+
+.t-item {
+    display: flex;
+    gap: 1.2rem;
+}
+
+.t-icon {
+    font-size: 2.2rem;
+    flex-shrink: 0;
+    margin-top: 0.3rem;
+}
+
+.t-item h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+}
+
+.t-item p {
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.75;
+    color: var(--mid);
+    font-style: italic;
+}
+
+.t-image {
+    min-height: 400px;
+}
+
+.t-image-placeholder {
+    width: 100%;
+    height: 100%;
+    min-height: 400px;
+    object-fit: cover;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(200, 92, 126, 0.15);
+    display: block;
+}
+   
+
+.c-image-placeholder::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+    animation: shimmer-image 3s infinite;
+}
+
+@keyframes shimmer-image {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+.c-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.65rem;
+}
+
+.c-text {
+    font-style: italic;
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--mid);
+    font-weight: 300;
+}
+
+/* ════════════════════════════════════════════════════════════
+       WISH QUOTE SECTION - 2 COLUMN
+    ════════════════════════════════════════════════════════════ */
+.wish {
+    padding: clamp(3rem, 8vw, 6rem) 1.5rem;
+    background: transparent;
+    min-height: 85svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.w-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    max-width: 1200px;
+    align-items: center;
+}
+
+.w-content {
+    text-align: left;
+    position: relative;
+}
+
+/* big decorative quote mark */
+.w-content::before {
+    content: '\201C';
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(4rem, 15vw, 8rem);
+    color: var(--p3);
+    opacity: 0.35;
+    line-height: 0.8;
+    display: block;
+    margin-bottom: -0.3em;
+}
+
+.w-quote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1.3rem, 4vw, 2rem);
+    line-height: 1.6;
+    color: var(--text);
+    margin-bottom: 2rem;
+}
+
+.w-quote span {
+    color: var(--rose);
+}
+
+.w-sig {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.5rem, 5vw, 2.1rem);
+    color: var(--rose);
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.w-year {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem;
+    color: var(--soft);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.w-image {
+    min-height: 400px;
+}
+
+.w-image-placeholder {
+    width: 100%;
+    height: 100%;
+    min-height: 400px;
+    object-fit: cover;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(200, 92, 126, 0.15);
+    display: block;
+}
+
+.w-inner {
+    max-width: 640px;
+    text-align: center;
+    position: relative;
+}
+
+/* big decorative quote mark */
+.w-inner::before {
+    content: '\201C';
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(6rem, 20vw, 12rem);
+    color: var(--p3);
+    opacity: 0.35;
+    line-height: 0.8;
+    display: block;
+    margin-bottom: -0.5em;
+}
+
+/* ════════════════════════════════════════════════════════════
+       FOOTER
+    ════════════════════════════════════════════════════════════ */
+footer {
+    position: relative;
+    z-index: 2;
+    padding: clamp(2.5rem, 7vw, 4rem) 1.5rem max(2.5rem, env(safe-area-inset-bottom, 2.5rem));
+    text-align: center;
+    background: linear-gradient(175deg, var(--p2) 0%, #FFC0D4 100%);
+}
+
+.ft-petals {
+    font-size: 1.4rem;
+    letter-spacing: 0.5rem;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.ft-text {
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--mid);
+}
+
+/* ─── SCROLL REVEAL ──────────────────────────────────────── */
+.reveal>* {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.75s ease, transform 0.75s ease;
+}
+
+.reveal.in>* {
+    opacity: 1;
+    transform: none;
+}
+
+/* stagger children */
+.reveal>*:nth-child(1) {
+    transition-delay: 0.05s;
+}
+
+.reveal>*:nth-child(2) {
+    transition-delay: 0.20s;
+}
+
+.reveal>*:nth-child(3) {
+    transition-delay: 0.35s;
+}
+
+.reveal>*:nth-child(4) {
+    transition-delay: 0.50s;
+}
+
+/* cards stagger */
+.c-grid .card {
+    opacity: 0;
+    transform: translateY(36px);
+    transition: opacity 0.65s ease, transform 0.65s ease, box-shadow 0.35s ease, -webkit-transform 0.65s ease;
+}
+
+.c-grid.in .card:nth-child(1) {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.05s;
+}
+
+.c-grid.in .card:nth-child(2) {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.20s;
+}
+
+.c-grid.in .card:nth-child(3) {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.35s;
+}
+
+footer.reveal>*:nth-child(1) {
+    transition-delay: 0.0s;
+}
+
+footer.reveal>*:nth-child(2) {
+    transition-delay: 0.2s;
+}
+
+/* ─── KEYFRAMES ──────────────────────────────────────────── */
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(28px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+
+}
+
+@keyframes shimmer {
+    to {
+        background-position: 240% center;
+    }
+}
+
+@keyframes bob {
+
+    0%,
+    100% {
+        transform: rotate(45deg) translateY(0);
+    }
+
+    50% {
+        transform: rotate(45deg) translateY(5px);
+    }
+}
+
+@keyframes fab-pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 6px 24px rgba(200, 92, 126, 0.38);
+    }
+
+    50% {
+        box-shadow: 0 6px 36px rgba(200, 92, 126, 0.65);
+    }
+}
+
+/* ─── RESPONSIVE TWEAKS ──────────────────────────────────── */
+/* Stack layouts on tablet and smaller - IMAGE FIRST, then TEXT */
+@media (max-width: 768px) {
+    .s-layout,
+    .t-layout,
+    .w-layout {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    /* Special section - image is already first in HTML, just remove order */
+    .s-image {
+        order: 0;
+        margin-top: 0;
+    }
+    
+    .s-content {
+        text-align: center;
+    }
+    
+    /* Traits section - move image before content */
+    .t-image {
+        order: -1;
+    }
+    
+    .t-content {
+        text-align: center;
+    }
+    
+    /* Wish section - move image before content */
+    .w-image {
+        order: -1;
+    }
+    
+    .w-content {
+        text-align: center;
+    }
+}
+
+@media (max-width: 390px) {
+    .h-title {
+        font-size: 2.3rem;
+    }
+
+    .h-name {
+        font-size: 1.85rem;
+    }
+}
+
+/* iOS safe-area bottom for FAB */
+@supports (padding: env(safe-area-inset-bottom)) {
+    #fab {
+        bottom: calc(1.5rem + env(safe-area-inset-bottom));
+    }
+}
+
+/* ─── iOS/iPhone 14 Optimization ────────────────────────────────── */
+@supports (padding: env(safe-area-inset)) {
+    body {
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
+    }
+    
+    footer {
+        padding-bottom: max(2.5rem, env(safe-area-inset-bottom, 2.5rem));
+    }
+}
+
+/* Improve touch interaction on iOS */
+@media (hover: none) and (pointer: coarse) {
+    .card {
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    
+    .card:active {
+        transform: scale(0.98);
+    }
+}
+
+/* Fix for iPhone notch/Dynamic Island */
+@supports (padding: max(0px)) {
+    body {
+        padding-top: max(0px, env(safe-area-inset-top));
+    }
+}
